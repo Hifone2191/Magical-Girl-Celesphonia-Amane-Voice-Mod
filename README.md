@@ -1,6 +1,6 @@
 # Magical Girl Celesphonia Amane Voice Mod
 
-魔法少女天穹法妮雅 AMANE AI 日文配音模組
+魔法少女天穹法妮雅 AMANE AI日文配音模組
 
 ## 下載 Download
 
