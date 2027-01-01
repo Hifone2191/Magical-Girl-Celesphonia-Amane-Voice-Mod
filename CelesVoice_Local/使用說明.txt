@@ -1,0 +1,76 @@
+﻿CelesVoice FullRef Local 1.0
+Windows 10 / 11 x64 ｜ Irodori-TTS v5 ｜ 在本機合成日文語音
+
+第一次使用
+
+1. 將 ZIP 全部解壓縮到自己可寫入的本機短路徑，建議資料夾名稱使用 CelesVoice。
+   請避開雲端同步目錄。若放在同步目錄，本程式不會阻止系統原有的自動同步。
+2. 需要 64 位元 Python 3.10 以上，建議標準版 Python 3.12，含 pip 與 Tcl/Tk。安裝時勾選加入 PATH。
+   另請安裝 Git for Windows，確保命令列可使用 git。已裝好就不需重裝。
+   https://www.python.org/downloads/windows/
+   https://git-scm.com/download/win
+3. 雙擊 Start.cmd。第一次開始合成時會下載 uv、固定版本 Irodori-TTS、Python 3.12 環境、
+   PyTorch、FFmpeg 及模型。請預留足夠空間與網路流量。安裝進度也會顯示在啟動視窗。
+   裝置與套件存放在程式目錄下的 .runtime，CPU / CUDA 使用各自的環境。不要同時開兩個實例。
+4. 勾選「三句示例」，選擇自己有權使用的乾淨單人錄音，按「試聽前三段」。
+   試聽完成後按「開啟輸出資料夾」，雙擊 OGG 聆聽。沒有 NVIDIA 顯卡時，推論裝置請選 cpu。
+   cuda 使用 cu128 環境，需相容的 NVIDIA 顯卡及驅動。若顯存不足，改每批 1、勾低顯存、編解碼選 cpu。
+   CPU 推論通常較慢。未實測本機模型推論速度或硬體相容性。
+
+正式配音
+
+• 選取 UTF-8 JSONL（可參考 example.jsonl），或選取自己原先的 CelesVoice_JP4_Story_FullRef.ipynb
+  私人原版。程式只解析內嵌清單，不執行筆記本。原版包含 3,809 段補錄台詞，公開版不含清單。
+  若要配其他段落，請提供自備 JSONL。這是配音工具，沒有包含遊戲文本、角色聲音、模型權重或遊戲外掛。
+• JSONL 每行一個物件。block 是不重複的正整數，file 是不重複的 OGG 檔名，text 是要合成的文字。
+  只替換與遊戲事件一致的檔名。三句示例及 example.jsonl 都不用於遊戲。
+• 選擇參考錄音 WAV / MP3 / FLAC / M4A 等，或 v5 Small RF 的 .speaker.safetensors。
+  預設使用完整錄音，15 秒為每段長度上限。程式會依序合併所有編碼，並檢查總樣本數。
+  長錄音的特徵仍會佔用顯存，請先試聽。若仍不足，請自行改用較短參考錄音。
+• 選擇輸出資料夾。「新增上限」填 0 可一次合成所有剩餘項目。「指定段號」留空或填 1,3,7-12。
+  按「開始 / 續跑」。若先試聽同一份清單，正式合成會沿用相同設定下產生的試聽段落。
+• 按「暫停」後等待當前安裝步驟或批次結束，勿強制關閉黑色啟動視窗。
+  重新選擇相同的清單、聲線、分段秒數、模型及輸出資料夾，即可校驗快取並跳過已完成項目。
+  改變模型、錄音、分段或風格等參數會建立另一個進度代號。聲線與檔名匹配的進度 ZIP 可在選填欄匯入。
+  仍須符合清單指紋、錄音 PCM、聲線及設定，舊版本編碼或前處理不同可能無法合併。
+
+本機輸出
+
+• 預設為程式旁的 output。可在介面另選位置，無須掛載 Google Drive 或登入 Google。
+• exports 內有經逐檔校驗的 ZIP，包含 www/audio/voice/*.ogg、CelesVoice/progress.json 和 report.tsv。
+  若只配部分段落，ZIP 會收錄這份清單所有已完成的音檔。打包前會再次檢查快取。
+• 進度代號/cache 保存每段快取，preview 保存試聽 OGG。latest.json 記錄最近一次建立的工作清單。
+  「匯出上次進度」只需指定上次輸出位置，不需模型、參考音或 GPU。只匯出已有快取的段落。
+• 聲音檔、工作進度、執行畫面和個人設定可能含私人資料。不要直接分享整個工作目錄。
+  本程式不會主動上傳台詞或錄音，不會改遊戲。程式會把參考音轉成暫存 WAV 並在流程結束時清理；
+  若異常斷電，請檢查輸出資料夾中遺留的 session- 目錄。公開時只分享未執行過的發行 ZIP。
+
+命令列進階用法（在解壓縮目錄開啟 PowerShell）
+
+  python .\CelesVoice_Local.py --help
+  python .\CelesVoice_Local.py --demo --voice ".\ref.wav" --device cpu --preview
+  python .\CelesVoice_Local.py --script ".\example.jsonl" --voice ".\ref.wav" --device cuda --batch 2 --chunk 15 --output ".\output"
+  python .\CelesVoice_Local.py --export-only --output ".\output"
+
+  --ids "1,3,7-12"     選擇段號
+  --limit 100          本次最多新增 100 段
+  --low --codec cpu    啟用低顯存並把編解碼移至 CPU
+  --mode speaker       配合 --voice 指定 .speaker.safetensors
+  --mode lora_reference --lora ".\adapter.zip"    搭配 --voice 原始錄音使用
+  --restore ".\previous.zip"    匯入先前配音進度
+  --edits ".\edit.json"        指定改詞與重錄次數，例如 {"text_edits":{"1":"こんにちは。"},"retakes":{"2":1}}
+  --model Small-RF --style "穏やかに" --scale 1.0 --seed 1234
+
+測試與來源
+
+  python -B test_local.py 使用程式產生的測試資料及模擬合成程序，檢查進度、續跑與匯出，不下載模型。
+  Irodori-TTS    https://github.com/Aratako/Irodori-TTS/tree/ee0d11b343646317a147f5ffc7afc01452ed309b
+  Small-MF       https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF
+  Small-RF       https://huggingface.co/Aratako/Irodori-TTS-v5-Small
+  DACVAE         https://huggingface.co/Aratako/Semantic-DACVAE-Japanese-32dim
+  使用前請確認所選模型、台詞、聲線及錄音的授權。
+
+公開版隱私說明
+僅分享乾淨的發行 ZIP。勿分享已執行的工作資料夾、輸出、進度或模型快取。
+本版不把風格文字、台詞修改內容或原始錯誤訊息存進進度 ZIP，請自行保留這些設定以便續跑。
+配音工具需要向模型及套件服務下載資源。這些服務能看到網路連線資訊。請勿把金鑰或帳號填進程式。
