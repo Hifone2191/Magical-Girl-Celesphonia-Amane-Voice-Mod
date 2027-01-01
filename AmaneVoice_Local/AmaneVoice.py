@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""CelesVoice FullRef Local 1.0 | Windows x64 | Python 3.10+
-Run Start.cmd or python CelesVoice_Local.py. CLI: python CelesVoice_Local.py --help
+"""AmaneVoice FullRef Local 1.0 | Windows x64 | Python 3.10+
+Run Start.cmd or python AmaneVoice.py. CLI: python AmaneVoice.py --help
 Inference: https://github.com/Aratako/Irodori-TTS (version pinned below).
 """
 from __future__ import annotations

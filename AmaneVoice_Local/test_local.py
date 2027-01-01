@@ -2,7 +2,7 @@
 import contextlib, io, json, sys, tempfile, zipfile, wave, array, subprocess
 from pathlib import Path
 from unittest.mock import patch
-import CelesVoice_Local as cv
+import AmaneVoice as cv
 
 STUB = r"""
 import sys, json

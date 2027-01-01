@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""CelesVoice FullRef | Irodori-TTS v5 | Google Colab GPU
-在自己的 Colab GPU 工作階段執行 %run /content/CelesVoice_FullRef_Colab.py
+"""AmaneVoice FullRef | Irodori-TTS v5 | Google Colab GPU
+在自己的 Colab GPU 工作階段執行 %run /content/AmaneVoice.py
 輸入清單用 UTF-8 JSONL，每行含 block、file、text。只使用有權使用的素材。
 預設不掛載 Drive。若需備份，在開始前將 USE_DRIVE 改為 True。未備份請於離線前下載 ZIP。
 此程式在雲端處理使用者提供的檔案。公開時請使用未填入資料的原始副本。
